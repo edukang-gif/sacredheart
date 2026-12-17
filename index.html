@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#481426">
+  <meta name="description" content="성심여고 선생님을 위한 AI·에듀테크 연수 가이드. 궁금한 내용을 검색하고 서울특별시교육청 가이드라인의 근거 페이지를 확인하세요.">
+  <title>AI·에듀테크 연수 가이드 | 성심여자고등학교</title>
+  <link rel="icon" href="assets/emblem.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="guide-data.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">질문 검색으로 건너뛰기</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" data-view="home">
+        <img src="assets/emblem.png" width="48" height="48" alt="">
+        <span><strong>성심여자고등학교</strong><small>AI·에듀테크 연수 가이드</small></span>
+      </a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="#question" data-view="home" aria-current="page">질문 검색</a>
+        <a href="#guide" data-view="all">전체 가이드</a>
+        <a href="#guide" data-view="saved">저장한 질문 <span id="saved-count"></span></a>
+      </nav>
+      <a class="outline-link" href="assets/guide.pdf" target="_blank" rel="noopener">가이드라인 PDF <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <p class="hero-date"><span aria-hidden="true"></span> 2026. 12. 17. 교원 AI 연수</p>
+          <h1 id="hero-title">선생님, AI 활용에 대해<br>무엇이 궁금하신가요?</h1>
+          <p class="hero-intro">수업부터 평가, 개인정보 보호까지.<br>궁금한 내용을 검색하고 가이드라인 원문을 바로 확인하세요.</p>
+          <form id="question-form" class="search" role="search">
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <input id="question" aria-label="궁금한 질문 또는 키워드" type="search" autocomplete="off" maxlength="160" required placeholder="예: 수행평가 AI 사용">
+            <button type="submit">검색 <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="suggestions" aria-label="추천 검색어">
+            <span>추천 검색어</span>
+            <button type="button" data-query="개인정보 동의서">개인정보 동의서</button>
+            <button type="button" data-query="수행평가 AI 활용">수행평가</button>
+            <button type="button" data-query="학운위 심의 대상">학운위 심의</button>
+          </div>
+          <p class="privacy-note">학생 이름이나 성적 등 개인을 식별할 수 있는 정보는 입력하지 마세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell main-content">
+      <section class="quick-links" aria-labelledby="quick-title">
+        <h2 id="quick-title">업무별 바로가기</h2>
+        <div class="quick-grid">
+          <button class="quick-card" type="button" data-topic="class">
+            <span class="topic-symbol icon icon-book" aria-hidden="true"></span>
+            <span><strong>고등학교 수업·평가</strong><small>수업 설계, 수행평가, 과제</small></span>
+            <span class="quick-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="quick-card" type="button" data-topic="privacy">
+            <span class="topic-symbol icon icon-lock" aria-hidden="true"></span>
+            <span><strong>개인정보 보호</strong><small>동의서, 계정, 이용 연령</small></span>
+            <span class="quick-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="quick-card" type="button" data-topic="intro">
+            <span class="topic-symbol icon icon-file" aria-hidden="true"></span>
+            <span><strong>AI 도구 도입</strong><small>도구 선정, 학교운영위원회 심의</small></span>
+            <span class="quick-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="guide-layout" id="guide">
+        <section class="guide-content" aria-label="가이드 탐색">
+          <div id="results" hidden></div>
+          <div id="browse">
+            <div class="section-heading">
+              <div>
+                <h2 id="section-title" tabindex="-1">자주 묻는 질문</h2>
+                <p id="section-subtitle">선생님들이 학교 현장에서 자주 만나는 질문을 모았습니다.</p>
+              </div>
+              <span class="question-count" id="count"></span>
+            </div>
+            <div id="topic-tabs" class="tabs" role="group" aria-label="질문 주제"></div>
+            <div id="faq-list" class="faq-list"></div>
+            <button type="button" id="more-btn" class="more-btn">질문 더 보기 <span aria-hidden="true">↓</span></button>
+            <noscript><p>질문 검색과 목록을 보려면 자바스크립트를 켜 주세요. <a href="assets/guide.pdf">PDF 원문 읽기</a></p></noscript>
+          </div>
+        </section>
+
+        <aside class="reading" aria-labelledby="reading-title">
+          <div class="reading-header">
+            <span class="icon icon-book" aria-hidden="true"></span>
+            <h2 id="reading-title">원문 바로 읽기</h2>
+          </div>
+          <p>서울특별시교육청 AI·에듀테크<br>공교육 도입 및 활용 가이드라인 v1.0</p>
+          <div id="sections"></div>
+          <a class="reading-download" href="assets/guide.pdf" download="AI guideline.pdf">PDF 다운로드 <span aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>성심여자고등학교 AI·에듀테크 연수</strong>
+        <p>서울특별시교육청 가이드라인을 바탕으로 정리했습니다. 질문은 입력한 브라우저에서 처리하며, 검색 결과에 관련 질문과 원문 쪽수를 보여 줍니다.</p>
+      </div>
+      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
